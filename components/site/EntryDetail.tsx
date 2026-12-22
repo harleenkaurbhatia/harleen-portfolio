@@ -57,7 +57,7 @@ export default function EntryDetail({ entry, backHref, backLabel, kicker }: Prop
         </figure>
       )}
 
-      {(entry.video || entry.image || explainers[entry.slug]) && <Media entry={entry} className="shot" />}
+      {!entry.demo && (entry.video || entry.image || explainers[entry.slug]) && <Media entry={entry} className="shot" />}
 
       {entry.episodes.map((ep) => (
         <section key={ep.title} className="prose-row">
