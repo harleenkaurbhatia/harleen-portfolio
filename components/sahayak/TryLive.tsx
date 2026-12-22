@@ -17,9 +17,9 @@ const APPS: Record<string, { name: string; file: string; icon: string }> = {
 };
 
 const EXAMPLES = [
-  "Ye insurance ka form bhar do aur submit kar do. Paanch lakh ka cover, mujhe sugar hai, nominee meri patni Harpreet Kaur.",
-  "Pension Portal pe mera account bana do. Username rajinder rakhna, na mile to kuch aur.",
-  "DMC hospital jaana hai, Mini cab book kar do.",
+  "ये insurance का form भर दो और submit कर दो। पाँच लाख का cover, मुझे sugar है, nominee मेरी पत्नी हरप्रीत कौर।",
+  "Pension Portal पे मेरा account बना दो। Username rajinder रखना, ना मिले तो कुछ और।",
+  "DMC hospital जाना है, Mini cab book कर दो।",
 ];
 
 const OUTCOMES: Record<string, (d: Record<string, string>) => string> = {
@@ -31,12 +31,22 @@ const OUTCOMES: Record<string, (d: Record<string, string>) => string> = {
 const MAX_STEPS = 20;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** The most natural voice the browser has for a language: neural ("Natural", "Online") and Google voices first. */
+function bestVoice(lang: string): SpeechSynthesisVoice | undefined {
+  const voices = speechSynthesis.getVoices().filter((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang.slice(0, 2)));
+  const score = (v: SpeechSynthesisVoice) =>
+    (/natural|neural|online/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.lang.toLowerCase().includes("in") ? 1 : 0);
+  return voices.sort((a, b) => score(b) - score(a))[0];
+}
+
 function speak(text: string, on: boolean) {
   if (!on || typeof speechSynthesis === "undefined") return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
+  // Hindi in Devanagari goes to a Hindi voice, which also reads the English words in it naturally.
   u.lang = /[\u0900-\u097F]/.test(text) ? "hi-IN" : "en-IN";
-  u.rate = 1.05;
+  const voice = bestVoice(u.lang);
+  if (voice) u.voice = voice;
   speechSynthesis.speak(u);
 }
 
@@ -335,8 +345,8 @@ export default function TryLive() {
           <div className="try-ask">
             <p>{question}</p>
             <div className="try-row">
-              <button className="btn btn-dark" onClick={() => answerRef.current?.("haan")}>Haan</button>
-              <button className="btn btn-line" onClick={() => answerRef.current?.("mat karo")}>Mat karo</button>
+              <button className="btn btn-dark" onClick={() => answerRef.current?.("हाँ")}>हाँ</button>
+              <button className="btn btn-line" onClick={() => answerRef.current?.("मत करो")}>मत करो</button>
               <button className="btn btn-line" onClick={mic}>🎤 Answer</button>
             </div>
           </div>
