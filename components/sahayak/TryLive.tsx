@@ -20,6 +20,8 @@ const EXAMPLES = [
   "ये insurance का form भर दो और submit कर दो। पाँच लाख का cover, मुझे sugar है, nominee मेरी पत्नी हरप्रीत कौर।",
   "Pension Portal पे मेरा account बना दो। Username rajinder रखना, ना मिले तो कुछ और।",
   "DMC hospital जाना है, Mini cab book कर दो।",
+  "Please fill this insurance form and submit it. Five lakh cover, I have diabetes, my wife Harpreet Kaur is the nominee.",
+  "Book a Mini cab to DMC hospital.",
 ];
 
 const OUTCOMES: Record<string, (d: Record<string, string>) => string> = {

@@ -55,10 +55,10 @@ export const projects: ShowEntry[] = [
     liveLabel: "Try it live",
     image: "/work/sahayak-card.jpg",
     demo: {
-      src: "/work/sahayak-demo.mp4",
-      poster: "/work/sahayak-demo-poster.jpg",
+      src: "/work/sahayak-real-apps.mp4",
+      poster: "/work/sahayak-real-apps-poster.jpg",
       caption:
-        "Real runs on an Android emulator, sped up 4x: an insurance form, a website signup, booking a cab, a cab cancelled with \"mat karo\", Wi-Fi that loads nothing fixed and a fake virus page closed. The form, signup and cab screens are practice pages built for testing.",
+        "Real apps and real websites on a test Android phone, footage at 3x. Google Maps, asked in Hindi: the route and time to the hospital. Universal Sompo, asked in English: a real health insurance quote with no phone number given and nothing bought. Uber, asked in Hindi: fares need a login, so Sahayak asked first, heard \"मत करो\" and booked nothing. The voices are natural neural voices saying exactly what was asked and what Sahayak said aloud.",
     },
     synopsis:
       "An Android voice agent that operates the phone for elderly parents. They tap a floating mic and speak in Hindi, English or Punjabi. Sahayak reads the screen through the Accessibility API and does the hard part itself: a three-page insurance form, a new website account, a cab booked only after they say yes or a phone that has stopped working.",
@@ -70,6 +70,12 @@ export const projects: ShowEntry[] = [
         body: "My parents can open WhatsApp and YouTube. What they can't do alone is everything harder: a three-page insurance form that rejects the date format, a new account that wants a username, a password and an SMS code, booking a cab to the hospital, or a phone that has suddenly gone silent, dark or offline because one setting changed. Each time, they call their kid and the task waits until someone is free. Asking ChatGPT or watching a video doesn't fix this, because they still have to follow the steps themselves. Following steps on a small screen is exactly the skill they're missing. They don't need instructions. They need someone to do it for them carefully and ask before anything that matters.",
       },
       {
+        title: "Why I Chose This Project",
+        summary: "It's the problem in my own house and the hardest test I could give an agent.",
+        readTime: "1 min",
+        body: "I picked Sahayak because it's the problem in my own house. My parents call me for every form, booking and phone setting and I'm not always free when they do. It's also where I think consumer AI is going: agents that act instead of chat, used by people who would never open a chatbot. And it's the hardest test I could give an agent. The screen is small, the user can't check its work and the tasks touch real money and real forms. If it works for my parents, it works for almost anyone.",
+      },
+      {
         title: "What Sahayak Does",
         summary: "Say it once; it reads the screen, does the task and asks before anything that matters.",
         readTime: "2 min",
@@ -79,13 +85,19 @@ export const projects: ShowEntry[] = [
         title: "Built for the Hard Tasks",
         summary: "Forms, accounts, bookings and a phone that has stopped working.",
         readTime: "3 min",
-        body: "Sahayak fills a three-page insurance proposal from one spoken sentence (\"janam tithi 14 August 1956, paanch lakh ka cover, mujhe sugar hai, nominee meri patni\") and corrects a field when the form rejects it. It creates a website account when the first username is taken, waits for the SMS code and leaves the pre-ticked loan-offers box unticked. It books a cab to the hospital only after reading out the fare and hearing a yes. When the parent says \"mat karo\" at that last step, nothing gets booked. It also fixes the phone itself: Wi-Fi that shows connected but loads nothing because of a wrong private DNS, airplane mode left on, Do Not Disturb with the volume at zero, inverted colours, text at the smallest size, a screen at zero brightness, an app that vanished because it was disabled, a camera blocked by a denied permission and a fake \"your phone has 13 viruses, call this number\" page. Every one of these is checked on the phone afterwards instead of trusting the agent's own report, and each finishes in 30 to 100 seconds.",
+        body: "Sahayak fills a three-page insurance proposal from one spoken sentence (\"janam tithi 14 August 1956, paanch lakh ka cover, mujhe sugar hai, nominee meri patni\") and corrects a field when the form rejects it. It creates a website account when the first username is taken, waits for the SMS code and leaves the pre-ticked loan-offers box unticked. It books a cab to the hospital only after reading out the fare and hearing a yes. When the parent says \"mat karo\" at that last step, nothing gets booked. It also fixes the phone itself: Wi-Fi that shows connected but loads nothing because of a wrong private DNS, airplane mode left on, Do Not Disturb with the volume at zero, inverted colours, text at the smallest size, a screen at zero brightness, an app that vanished because it was disabled, a camera blocked by a denied permission and a fake \"your phone has 13 viruses, call this number\" page. Every one of these is checked on the phone afterwards instead of trusting the agent's own report, and each finishes in 30 to 100 seconds. On real apps it found the route to the hospital on Google Maps from one Hindi sentence and got a real health insurance quote on Universal Sompo from one English sentence, leaving the phone number empty as asked. When Uber wanted a login to show fares, it asked first and stopped at \"मत करो\".",
       },
       {
         title: "It Is Fast",
         summary: "About two seconds of thinking per step, and how.",
         readTime: "2 min",
         body: "A parent won't wait minutes for help, so speed is part of the product. Claude thinks for about two seconds per step, and most tasks finish in under a minute and a half. Five things make that possible. One Claude Code session stays open for the whole task instead of starting fresh at every step. Simple commands like \"Clock kholo\" or \"awaaz kam karo\" run instantly with no AI call at all. After each tap, Sahayak waits for the screen to actually change rather than sleeping a fixed time. It re-checks that a button is still the same one before pressing it, so one reply can safely carry several actions. And it starts acting while Claude is still writing the reply. Prompt caching keeps every step cheap. If Sahayak took longer than calling their kid, they would call their kid.",
+      },
+      {
+        title: "Built on Open Source: Freefall",
+        summary: "Four ideas from an open-source desktop agent, rebuilt for Android.",
+        readTime: "2 min",
+        body: "This version is rebuilt with ideas from Freefall, an open-source (MIT) alternative to Skydive. Freefall is a desktop voice agent, so I didn't copy its code; I rebuilt the ideas in Kotlin for Android. Four made the biggest difference. First, keep the model warm: one Claude Code session stays open for the whole task instead of a new process at every step, which cut thinking time per step from about 9.5 seconds to about 2. Second, instant commands: a small grammar handles \"Clock kholo\", volume, torch, back and home with no AI call. Third, wait for the screen instead of the clock and re-check every target before tapping, so one reply can safely carry several actions. Fourth, act while the reply streams, so the first tap happens before Claude has finished writing. Some parts are mine, not Freefall's: the consent parser that understands \"mat karo\" and \"theek nahi hai\", prompt caching and the tools that diagnose and fix a broken phone. Every step logs its own timings, so each change was measured before and after.",
       },
       {
         title: "Two Brains, One Loop",
@@ -100,10 +112,16 @@ export const projects: ShowEntry[] = [
         body: "The riskiest part of handing an agent control of a parent's phone is anything irreversible: paying, sending money, submitting a form, placing an order. The prompt tells the agent to confirm amount and recipient out loud, and the code enforces it independently: any tap on a pay- or send-looking button, including a label nested deep inside it or a raw coordinate tap, is blocked unless the parent said yes to a question about that exact action. A yes works only once. Any rupee amount on the button must have been in the question. Any no beats any yes, so \"mat karo\" or \"theek nahi hai\" never unlocks anything. Passwords, UPI PINs, and OTPs are never typed by the agent; password fields are refused at the action layer, and the parent is asked to enter sensitive values themselves. It may read an OTP from SMS to log into an app the parent asked for, but it's never spoken aloud or sent anywhere. In one real test run, asked only to explain and reply to a message, it unprompted flagged that the sender was an unsaved number, the classic 'new number, beta here' scam, and told the child.",
       },
       {
+        title: "Trade-offs I Made",
+        summary: "Works on any app, asks before it acts and says when it couldn't.",
+        readTime: "2 min",
+        body: "Reading the screen through Accessibility instead of building per-app integrations means Sahayak works on any app or website with no partner deal. The cost is that it's Android-only and has to be sideloaded, because Google restricts these apps on the Play Store. Sending a screenshot as well as the element list costs more tokens per step, but it lets Sahayak see buttons that have no label; prompt caching pays most of that back. Asking before every submit, booking or payment adds a few seconds and can feel slow. I kept it, because one wrong booking costs more trust than every extra second. The family profile lives only on the phone, so forms don't need twenty questions, while passwords, PINs and OTPs are never typed by the agent. Testing is done on Claude Code with my own plan, which costs nothing per run, but a public version needs a paid API key, so the live demo runs on practice pages with a spend cap. Finally, a run counts as a success only when the phone shows the result. If Uber needs a login it doesn't have, Sahayak says so instead of guessing.",
+      },
+      {
         title: "The Child Is the Real Customer",
         summary: "An SMS after every session, and an honest list of what still doesn't work.",
         readTime: "3 min",
-        body: "The parent uses the app, but the child installs it, sets up the family profile, and is the one who actually needs visibility: after every session, Sahayak sends an SMS summarizing what the parent got stuck on and what happened, so a problem at home doesn't stay invisible until the next phone call. A one-time family profile (name, address, phone, preferences) means forms and bookings don't require 20 questions each time; the agent asks only for what's actually missing. Worth being direct about limits: it's Android-only, since iOS doesn't allow one app to control another; banking screens often block screenshots via FLAG_SECURE, falling back to the accessibility element list alone; and cab booking has only been tested on a practice cab page, since the test emulator has neither real ride apps nor payment details. Shipped as a sideloaded APK rather than through the Play Store, since Google restricts apps that use the Accessibility API to control the phone.",
+        body: "The parent uses the app, but the child installs it, sets up the family profile, and is the one who actually needs visibility: after every session, Sahayak sends an SMS summarizing what the parent got stuck on and what happened, so a problem at home doesn't stay invisible until the next phone call. A one-time family profile (name, address, phone, preferences) means forms and bookings don't require 20 questions each time; the agent asks only for what's actually missing. Worth being direct about limits: it's Android-only, since iOS doesn't allow one app to control another; banking screens often block screenshots via FLAG_SECURE, falling back to the accessibility element list alone; and real cab booking has been tested only up to Uber's login screen, since a real ride needs a real account and a real pickup. Shipped as a sideloaded APK rather than through the Play Store, since Google restricts apps that use the Accessibility API to control the phone.",
       },
     ],
   },
