@@ -51,6 +51,12 @@ export const projects: ShowEntry[] = [
     tags: ["Agentic AI", "Android", "Accessibility API"],
     color: "oklch(0.44 0.12 145)",
     repoUrl: "https://github.com/harleenkaurbhatia/sahayak",
+    demo: {
+      src: "/work/sahayak-demo.mp4",
+      poster: "/work/sahayak-demo-poster.jpg",
+      caption:
+        "Real runs on an Android emulator, sped up 4x: an insurance form, a website signup, booking a cab, a cab cancelled with \"mat karo\", Wi-Fi that loads nothing fixed and a fake virus page closed. The form, signup and cab screens are practice pages built for testing.",
+    },
     synopsis:
       "An Android voice agent that operates the phone for elderly parents: they tap a floating mic, speak in Hindi, English, or Punjabi, and the agent reads the screen through the Accessibility API and acts, instead of just explaining what to do.",
     episodes: [
@@ -76,7 +82,7 @@ export const projects: ShowEntry[] = [
         title: "The Child Is the Real Customer",
         summary: "An SMS after every session, and an honest list of what still doesn't work.",
         readTime: "4 min",
-        body: "The parent uses the app, but the child installs it, sets up the family profile, and is the one who actually needs visibility: after every session, Sahayak sends an SMS summarizing what the parent got stuck on and what happened, so a problem at home doesn't stay invisible until the next phone call. A one-time family profile (name, address, phone, preferences) means forms and bookings don't require 20 questions each time; the agent asks only for what's actually missing. Worth being direct about limits: it's Android-only, since iOS doesn't allow one app to control another; banking screens often block screenshots via FLAG_SECURE, falling back to the accessibility element list alone; and bookings like cabs or flights use the same loop but haven't been demoed end-to-end, since the test emulator has neither those apps nor real payment credentials. Shipped as a sideloaded APK (v0.1) rather than through the Play Store, since Google restricts apps that use the Accessibility API to control the phone.",
+        body: "The parent uses the app, but the child installs it, sets up the family profile, and is the one who actually needs visibility: after every session, Sahayak sends an SMS summarizing what the parent got stuck on and what happened, so a problem at home doesn't stay invisible until the next phone call. A one-time family profile (name, address, phone, preferences) means forms and bookings don't require 20 questions each time; the agent asks only for what's actually missing. Worth being direct about limits: it's Android-only, since iOS doesn't allow one app to control another; banking screens often block screenshots via FLAG_SECURE, falling back to the accessibility element list alone; and cab booking has only been tested on a practice cab page, since the test emulator has neither real ride apps nor payment details. Shipped as a sideloaded APK (v0.1) rather than through the Play Store, since Google restricts apps that use the Accessibility API to control the phone.",
       },
     ],
   },

@@ -50,6 +50,13 @@ export default function EntryDetail({ entry, backHref, backLabel, kicker }: Prop
         )}
       </section>
 
+      {entry.demo && (
+        <figure className="demo">
+          <video src={entry.demo.src} poster={entry.demo.poster} controls muted playsInline preload="none" />
+          <figcaption>{entry.demo.caption}</figcaption>
+        </figure>
+      )}
+
       {(entry.video || entry.image || explainers[entry.slug]) && <Media entry={entry} className="shot" />}
 
       {entry.episodes.map((ep) => (

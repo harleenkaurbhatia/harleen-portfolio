@@ -107,6 +107,9 @@ a { color: inherit; text-decoration: none; }
 .facts b { font-weight: 500; font-size: 15px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .shot { border-radius: 10px; border: 1px solid var(--line); margin: 4px 0 24px; }
+.demo { margin: 0 0 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.demo video { height: min(78vh, 720px); max-width: 100%; aspect-ratio: 9/20; border-radius: 18px; border: 1px solid var(--line); background: #202124; }
+.demo figcaption { font-size: 13px; color: var(--faint); text-align: center; max-width: 520px; line-height: 1.5; }
 .prose-row { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 18px 0; border-top: 1px solid var(--line); }
 .prose-row h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin: 0; line-height: 1.4; }
 .prose-row .sub { display: block; margin-top: 6px; font-size: 13px; color: var(--faint); font-weight: 400; line-height: 1.45; }

@@ -25,6 +25,8 @@ export type ShowEntry = {
   image?: string;
   video?: string;
   poster?: string;
+  /** A tall phone recording, shown with play controls under the cover on the project page. */
+  demo?: { src: string; poster: string; caption: string };
 };
 
 export type BlogPost = {
