@@ -51,6 +51,8 @@ export const projects: ShowEntry[] = [
     tags: ["Agentic AI", "Android", "Accessibility API"],
     color: "oklch(0.44 0.12 145)",
     repoUrl: "https://github.com/harleenkaurbhatia/sahayak",
+    liveUrl: "/sahayak",
+    liveLabel: "Try it live",
     demo: {
       src: "/work/sahayak-demo.mp4",
       poster: "/work/sahayak-demo-poster.jpg",
@@ -58,7 +60,7 @@ export const projects: ShowEntry[] = [
         "Real runs on an Android emulator, sped up 4x: an insurance form, a website signup, booking a cab, a cab cancelled with \"mat karo\", Wi-Fi that loads nothing fixed and a fake virus page closed. The form, signup and cab screens are practice pages built for testing.",
     },
     synopsis:
-      "An Android voice agent that operates the phone for elderly parents: they tap a floating mic, speak in Hindi, English, or Punjabi, and the agent reads the screen through the Accessibility API and acts, instead of just explaining what to do.",
+      "An Android voice agent that operates the phone for elderly parents. They tap a floating mic and speak in Hindi, English or Punjabi. Sahayak reads the screen through the Accessibility API and does the hard part itself: a three-page insurance form, a new website account, a cab booked only after they say yes or a phone that has stopped working.",
     episodes: [
       {
         title: "Removing the Middleman",
@@ -67,16 +69,28 @@ export const projects: ShowEntry[] = [
         body: "My parents get stuck on their phones every week: a PDF won't open, a button does nothing, they don't know how to send money on WhatsApp. Calling me or asking ChatGPT still means they have to follow the steps themselves, which is exactly the skill gap that got them stuck in the first place. Sahayak removes that middle step entirely: press one floating button, say the problem out loud, and the agent looks at the actual screen and does it, rather than describing where to tap. The loop is observe, think, act: an accessibility tree plus a screenshot go to Claude, which picks the next action (tap, type, scroll, open an app, ask the user, or just say the answer), repeated for up to 25 steps until the job is done.",
       },
       {
+        title: "Built for the Hard Tasks",
+        summary: "Forms, accounts, bookings and a phone that has stopped working.",
+        readTime: "3 min",
+        body: "Opening YouTube is easy for any agent. The things that actually make a parent call their kid are harder, so those are what I test. Sahayak fills a three-page insurance proposal from one spoken sentence (\"janam tithi 14 August 1956, paanch lakh ka cover, mujhe sugar hai, nominee meri patni\") and corrects a field when the form rejects it. It creates a website account when the first username is taken, waits for the SMS code and leaves the pre-ticked loan-offers box unticked. It books a cab to the hospital only after reading out the fare and hearing a yes. When the parent says \"mat karo\" at that last step, nothing gets booked. It also fixes the phone itself: Wi-Fi that shows connected but loads nothing because of a wrong private DNS, airplane mode left on, Do Not Disturb with the volume at zero, inverted colours, text at the smallest size, a screen at zero brightness, an app that vanished because it was disabled, a camera blocked by a denied permission and a fake \"your phone has 13 viruses, call this number\" page. All 13 run on an Android emulator. A script checks the phone afterwards instead of trusting the agent's own report, and all 13 pass, each in 32 to 100 seconds. The form, signup and cab screens are practice pages I built for testing, since the emulator has no real ride app or payment details.",
+      },
+      {
+        title: "Why It Is Fast Now",
+        summary: "From about 10 seconds a step to about 2; whole tasks in under two minutes.",
+        readTime: "3 min",
+        body: "An elderly parent will not wait six minutes for help. The first version often took that long. Thinking alone took a median 9.5 seconds per step, because the laptop bridge started a fresh Claude Code process for every step and loaded all its plugins each time. Now one Claude Code session stays open for the whole task, which brought thinking down to about 2 seconds. I took four more ideas from Freefall, an open-source desktop voice agent, and rebuilt them for Android: simple commands like \"Clock kholo\" or \"awaaz kam karo\" run instantly with no AI call at all; after each tap it waits for the screen to actually change instead of sleeping a fixed time; it re-checks that a button is still the same one before pressing it, so one reply can safely carry several actions; and it starts acting while Claude is still writing the reply. Prompt caching keeps each step cheap. On the same tasks, the insurance form went from giving up after 7 minutes to 74 seconds, the website signup from 380 to 100 seconds, the cab booking from 345 to 54 and the Wi-Fi fix from 245 to 48. Speed matters here for a plain reason: if Sahayak takes longer than calling their kid, they will call their kid.",
+      },
+      {
         title: "Two Brains, One Loop",
         summary: "Claude Code over a laptop bridge, or the Claude API directly on-device.",
         readTime: "4 min",
-        body: "The agent loop is shared by two interchangeable brains. The default for a real install calls the Claude API directly with a key the family sets up once. The developer mode instead runs Claude Code on the child's own computer: a small localhost bridge turns each screen into a `claude -p` call with a JSON-schema'd action reply, and `adb reverse` tunnels it to the phone over USB, so there's no API key on the device at all during development and testing. Both brains execute through the same `ToolRunner`, which also owns every safety gate, so the confirmation and scam-detection logic can't be bypassed by swapping which model is doing the thinking.",
+        body: "The agent loop is shared by two interchangeable brains. The default for a real install calls the Claude API directly with a key the family sets up once. The developer mode instead runs Claude Code on the child's own computer: a small localhost bridge keeps one Claude Code session open for the whole task and streams each screen to it. `adb reverse` tunnels the bridge to the phone over USB, so there's no API key on the device at all during development and testing. Both brains execute through the same `ToolRunner`, which also owns every safety gate, so the confirmation and scam-detection logic can't be bypassed by swapping which model is doing the thinking.",
       },
       {
         title: "One Confirmation Gate for Everything Irreversible",
         summary: "Pay, send, book, submit: blocked in code until the parent says yes out loud.",
         readTime: "4 min",
-        body: "The riskiest part of handing an agent control of a parent's phone is anything irreversible: paying, sending money, submitting a form, placing an order. The prompt tells the agent to confirm amount and recipient out loud, and the code enforces it independently: any tap on a pay- or send-looking button, including a label nested deep inside it or a raw coordinate tap, is blocked unless the last spoken answer was a yes. Passwords, UPI PINs, and OTPs are never typed by the agent; password fields are refused at the action layer, and the parent is asked to enter sensitive values themselves. It may read an OTP from SMS to log into an app the parent asked for, but it's never spoken aloud or sent anywhere. In one real test run, asked only to explain and reply to a message, it unprompted flagged that the sender was an unsaved number, the classic 'new number, beta here' scam, and told the child.",
+        body: "The riskiest part of handing an agent control of a parent's phone is anything irreversible: paying, sending money, submitting a form, placing an order. The prompt tells the agent to confirm amount and recipient out loud, and the code enforces it independently: any tap on a pay- or send-looking button, including a label nested deep inside it or a raw coordinate tap, is blocked unless the parent said yes to a question about that exact action. A yes works only once. Any rupee amount on the button must have been in the question. The tests caught a real bug here: \"mat karo\" and \"theek nahi hai\" used to count as yes because they contain \"karo\" and \"theek\". Now any no beats any yes. Passwords, UPI PINs, and OTPs are never typed by the agent; password fields are refused at the action layer, and the parent is asked to enter sensitive values themselves. It may read an OTP from SMS to log into an app the parent asked for, but it's never spoken aloud or sent anywhere. In one real test run, asked only to explain and reply to a message, it unprompted flagged that the sender was an unsaved number, the classic 'new number, beta here' scam, and told the child.",
       },
       {
         title: "The Child Is the Real Customer",
